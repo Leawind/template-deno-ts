@@ -1,0 +1,80 @@
+{
+  "name": "@example/template",
+  "version": "0.0.1",
+  "description": "Template Deno.ts Project",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Leawind/template-deno-ts.git"
+  },
+  "license": "MIT",
+  "exports": {
+    ".": "./src/main/index.ts"
+  },
+  "tasks": {
+    "build-npm": "deno run -A scripts/build-npm.ts --",
+    "test": "deno test --doc --parallel",
+    "check": "deno check src test",
+    "verify": "deno fmt --check && deno lint && deno task test",
+    "prepare-jsr": "deno task verify && deno publish --dry-run",
+    "prepare-npm": "deno task verify && deno task build-npm && cd dist/npm && npm publish --dry-run",
+    "prepare": "deno task verify && deno task build-npm && deno publish --dry-run && cd dist/npm && npm publish --dry-run"
+  },
+  "test": {
+    "include": [
+      "src/**/*.ts",
+      "test/**/*.test.ts"
+    ]
+  },
+  "publish": {
+    "exclude": [
+      ".github/",
+      "scripts",
+      "test/",
+      ".gitattribute"
+    ]
+  },
+  "imports": {
+    "@std/assert": "jsr:@std/assert@^1"
+  },
+  "lint": {
+    "include": ["src/", "test/"],
+    "rules": {
+      "exclude": [
+        "ban-types",
+        "no-empty-interface",
+        "no-explicit-any",
+        "no-inner-declarations",
+        "require-await",
+        "verbatim-module-syntax"
+      ]
+    }
+  },
+  "fmt": {
+    "bracePosition": "sameLine",
+    "indentWidth": 2,
+    "lineWidth": 120,
+    "newLineKind": "lf",
+    "nextControlFlowPosition": "sameLine",
+    "operatorPosition": "nextLine",
+    "proseWrap": "preserve",
+    "quoteProps": "asNeeded",
+    "semiColons": false,
+    "singleBodyPosition": "sameLine",
+    "useBraces": "always",
+    "useTabs": false,
+    "singleQuote": true,
+    "spaceAround": false,
+    "spaceSurroundingProperties": true,
+    "trailingCommas": "onlyMultiLine",
+    "typeLiteral.separatorKind": "semiColon",
+    "include": [
+      ".github/",
+      "**/*.md",
+      "*.json",
+      "scripts/",
+      "src/",
+      "test/"
+    ],
+    "exclude": ["dist"]
+  }
+}
