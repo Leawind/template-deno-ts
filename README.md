@@ -10,6 +10,7 @@ A Deno TypeScript library template for publishing to both [JSR](https://jsr.io) 
 - 🧪 **Testing**: Built-in test runner with doc test support
 - 🎨 **Code quality**: Configured formatting (`deno fmt`) and linting (`deno lint`)
 - 📋 **ESM & CJS**: Build outputs both ES Modules and CommonJS formats for NPM
+- 🚀 **CI/CD**: Automated testing and publishing via GitHub Actions
 
 ## Prerequisites
 
@@ -63,3 +64,27 @@ The project uses [`@deno/dnt`](https://deno.land/x/dnt) to transform Deno code i
 - **ESM** format in `dist/npm/esm/`
 - **CommonJS** format in `dist/npm/script/`
 - TypeScript declarations with source maps
+
+## CI/CD
+
+This project uses GitHub Actions for automated testing and publishing.
+
+### Test Workflow
+
+Triggered on pushes to `main` and pull requests. Runs:
+
+- Format checking (`deno fmt --check`)
+- Type checking (`deno task check`)
+- Tests (`deno task test`)
+- Dry run publish to JSR and NPM
+
+See [.github/workflows/test.yaml](.github/workflows/test.yaml)
+
+### Publish Workflow
+
+Triggered on version tags (`v*`) or manual dispatch. Automatically publishes to:
+
+- [JSR](https://jsr.io) - using `deno publish`
+- [NPM](https://npmjs.com) - builds with `dnt` and publishes
+
+See [.github/workflows/publish.yaml](.github/workflows/publish.yaml)
